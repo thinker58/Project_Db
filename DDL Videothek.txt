@@ -1,0 +1,91 @@
+CREATE TABLE Kunde(
+KundenID INTEGER PRIMARY KEY,
+--Anrede CHARACTER(4) CHECK (Anrede IN ('Herr','Frau')),
+Nachname CHARACTER(30),
+Vorname CHARACTER(50),
+Geburtsdatum DATE,
+Adresse CHARACTER (50),
+Email CHARACTER (50),
+Telefonnummer VARCHAR2(16)
+    CHECK (REGEXP_LIKE(Telefonnummer, '^\+[1-9][0-9]{7,14}$'))
+    -- Erstellt eine Nummer die Ausschließlich der E.146 Form einhält
+    -- wie zum Beispiel +49 1234567890
+    -- REGEXP steht für Regular Expression like für like
+    -- Check bedeutet das es prüfen soll ob die Einträge dafür gelten 
+    -- genauso für Anrede
+);
+
+CREATE TABLE Ausleih(
+AusleihID INTEGER PRIMARY KEY,
+Ausleihdatum DATE,
+Rueckgabedatum DATE,
+Rueckgabe_erfolgt CHARACTER (4) CHECK(Rueckgabe_erfolgt IN('Ja','Nein'))
+);
+
+CREATE TABLE Mitarbeiter(
+Mitarbeiter INTEGER PRIMARY KEY,
+Vorname CHARACTER(50),
+Nachname CHARACTER(30),
+Geburtsdatum DATE,
+Email CHARACTER(50),
+Telefonnummer VARCHAR2(16)
+    CHECK (REGEXP_LIKE(Telefonnummer, '^\+[1-9][0-9]{7,14}$')),
+Position CHARACTER(30)
+);
+
+CREATE TABLE Exemplar(
+ExemplarID INTEGER PRIMARY KEY,
+Zustand CHARACTER(15)
+CHECK(ZUSTAND IN('NEUWERTIG','SEHR GUT','GUT','In Ordnung','Defekt')),
+verfuegbar CHAR(4) CHECK(verfuegbar IN('Ja','Nein'))
+);
+
+CREATE TABLE Exemplar(
+ExemplarID INTEGER PRIMARY KEY,
+Zustand CHARACTER(15)
+CHECK(ZUSTAND IN('NEUWERTIG','SEHR GUT','GUT','In Ordnung','Defekt')),
+Verfuegbar CHAR(4) CHECK(verfuegbar IN('Ja','Nein'))
+);
+--TODO Fortsetzung folgt!
+CREATE TABLE Medium(
+MediumID INTEGER PRIMARY KEY,
+Titel CHARACTER(50),
+--Erscheinungsjahr DATE,
+Erscheinungsjahr NUMBER(4),
+Beschreibung CHARACTER(200),
+Im_Format CHARACTER(30),
+Plattform CHARACTER(30)
+-- Format ist ein SQL BEFEHL(?), deshalb Im_Format unbenannt
+);
+
+CREATE TABLE Altersfreigabe(
+FreigabeID INTEGER PRIMARY KEY,
+Mindestalter NUMBER(2),
+Bezeichnung CHARACTER(50),
+Im_System CHARACTER(30),
+Beschreibung CHARACTER(30)
+-- System ist ein SQL BEFEHL(?), deshalb Im_System unbenannt
+);
+
+CREATE TABLE Genre(
+GenreID INTEGER PRIMARY KEY,
+Bezeichnung CHARACTER(30),
+Beschreibung CHARACTER(30)
+);
+
+CREATE TABLE Lieferung(
+LieferungID INTEGER PRIMARY KEY,
+Lieferdatm DATE
+);
+
+CREATE TABLE Lieferant(
+LieferantID INTEGER PRIMARY KEY,
+Firmenname CHARACTER(30),
+Adresse CHARACTER(50),
+Telefonnummer VARCHAR2(16)
+    CHECK (REGEXP_LIKE(Telefonnummer, '^\+[1-9][0-9]{7,14}$')),
+Email CHARACTER(50)
+);
+
+
+
